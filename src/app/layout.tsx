@@ -1,32 +1,7 @@
 import type { Metadata } from "next";
-import {
-  JetBrains_Mono,
-  Noto_Sans_SC,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 import { SITE_META } from "@/data/profile";
+import SiteFrame from "@/components/SiteFrame";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-latin",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const notoSansSC = Noto_Sans_SC({
-  variable: "--font-zh",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: SITE_META.title,
@@ -60,10 +35,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className="dark">
-      <body
-        className={`${plusJakarta.variable} ${notoSansSC.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        {children}
+      <body className="antialiased">
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

@@ -1,26 +1,20 @@
 @import "tailwindcss";
 
-:root {
-  --bg-canvas: #09090b;
-  --bg-surface: #111115;
-  --bg-elevated: #17171d;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --amber: #f59e0b;
-}
-
-@theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-latin), var(--font-zh), "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+@theme {
+  /* 暖灰色区分层次，琥珀色标出主操作和当前选择。 */
+  --color-canvas: #191918;
+  --color-panel: #21211f;
+  --color-raised: #2c2b28;
+  --color-line: #373632;
+  --color-line-strong: #57544e;
+  --color-ink: #eeeae2;
+  --color-secondary: #c0bcb3;
+  --color-muted: #a09d94;
+  --color-accent: #dcb789;
+  --color-accent-hover: #ebcba4;
+  --color-success: #9ec2a5;
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 html {
@@ -29,24 +23,23 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-latin), var(--font-zh), "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* 锚点滚动偏移，避免固定顶栏遮挡 */
-section[id],
-footer[id] {
-  scroll-margin-top: 84px;
+/* 文本选择与键盘焦点沿用强调色 */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-canvas);
 }
 
-/* 选中态 */
-::selection {
-  background: rgba(56, 189, 248, 0.24);
-  color: #ffffff;
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* 极简滚动条 */
@@ -54,33 +47,35 @@ footer[id] {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 999px;
+  background: var(--color-line);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: var(--color-line-strong);
 }
 
-/* 顶部极淡工程网格纹理（仅首屏区域使用） */
-.hero-grid {
+/* 工程蓝图点阵背景（克制、无光晕） */
+.blueprint-dots {
+  background-image: radial-gradient(rgb(238 234 226 / 7%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 工程细网格背景（用于工作台微件内部） */
+.workbench-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 35%, transparent 100%);
+    linear-gradient(to right, rgb(238 234 226 / 2.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(238 234 226 / 2.5%) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* 统一卡片表面质感 */
-.surface-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+/* 工程模块硬朗边框交互 */
+.bp-cell {
+  background: var(--color-panel);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.surface-card:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-elevated);
+.bp-cell:hover {
+  background: var(--color-raised);
 }

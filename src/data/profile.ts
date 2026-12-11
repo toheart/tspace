@@ -1,162 +1,69 @@
-export interface CapabilityPillar {
-  id: string;
-  index: string;
-  period: string;
-  title: string;
-  summary: string;
-  practices: string[];
-  stack: string[];
-  featured?: boolean;
-}
-
-export interface EvolutionStep {
-  period: string;
-  title: string;
-  detail: string;
-}
-
 export const SITE_META = {
-  brand: "Levi.Tang",
+  brand: "LEVI.TANG",
   brandSub: "小唐的技术日志",
-  title: "Levi.Tang — 后端架构师 · 云原生与 AI 工程化实践者",
+  title: "小唐的技术日志 · Levi.Tang",
   description:
-    "9 年 Go 后端与云原生实践，近两年专注 AI 辅助编码工程化。涵盖 OpenSpec 规范驱动、Skill 体系、MCP 工具链、跨 IDE 工作流编排与测试基础设施，开源多个工程工具并撰写 16 讲实战专栏。",
+    "从网站安全检测、微服务交付到游戏分发和 AI 辅助开发，小唐记录做过的工程、用过的工具和项目复盘。",
   email: "523808719@qq.com",
   githubUrl: "https://github.com/toheart",
   zhihuUrl: "https://www.zhihu.com/people/tang-luo-yan",
   zhihuPostsUrl: "https://www.zhihu.com/people/tang-luo-yan/posts",
   wechatName: "小唐的技术日志",
-  wechatDesc:
-    "持续更新 AI 辅助编码工程化实战、16 讲专栏更新、云原生源码剖析与一线架构复盘。",
+  wechatDesc: "首发 AI 辅助编码工程化实战、16 讲专栏更新与一线架构复盘。",
 } as const;
 
 export const HERO_DATA = {
-  eyebrow: "Go 后端架构 · 云原生 · AI 工程化实践者",
-  headlineTop: "用软件工程",
-  headlineAccent: "把 AI 变成确定性生产力",
   intro:
-    "深耕 Go 后端与云原生架构 9 年，近两年把全部精力投入到 AI 辅助编码的工程化落地——从规范驱动、Skill 体系、MCP 工具链到跨 IDE 流水线与系统 E2E 回归。写了 100+ 篇技术长文，开源了 7 个工程工具，并把完整实践沉淀为 16 讲实战专栏。",
-  formulaLabel: "核心判断",
-  formula: "AI 编码效率 ≈ 模型能力 × 软件工程 × 架构能力 × 基础设施",
-  currentFocus: [
-    {
-      label: "当前主线",
-      value: "AI 辅助编码工程化 · OpenSpec / Skill / Feature Pipeline",
-    },
-    {
-      label: "工程底座",
-      value: "Go 分布式后端 · DDD 六边形架构 · Kubernetes · Temporal",
-    },
-    {
-      label: "长期建设",
-      value: "16 讲系统实战专栏 · 个人 LLM 知识工程（SOUL + Wiki）",
-    },
-  ],
-  metrics: [
-    { label: "工程实践", value: "9+ 年" },
-    { label: "原创长文", value: "100+ 篇" },
-    { label: "系统专栏", value: "16 讲" },
-    { label: "开源项目", value: "7 个" },
-  ],
+    "我是小唐。2017 年从通信后台入行，后来做过网站安全检测、云游戏分发，也带队做过多集群发布。最近，我用 AI 独立开发了一个团队共用的工具平台。这里记录项目怎么做、遇到过什么问题，以及哪些决定值得重新想一遍。",
+  stance: "我更关心一个问题：换一个人、换一个 Agent，这个功能还能按同一套标准验收吗？",
 } as const;
 
-export const CAPABILITY_PILLARS: CapabilityPillar[] = [
+export const ENGINEERING_TOPICS = [
   {
-    id: "ai-engineering",
-    index: "01",
-    period: "2025 – 2026 主攻",
-    title: "AI 工程化与编排体系",
-    summary:
-      "不迷信提示词奇技淫巧，重点解决 AI 进入真实代码库后的上下文漂移、质量失控与成本失衡问题，把自然语言意图转成可执行、可验证、可回放的工程闭环。",
-    practices: [
-      "规范驱动开发（OpenSpec）与项目入口体系（AGENTS.md / CLAUDE.md / 环境事实索引）",
-      "Skill 体系化建设与多 IDE 同源同步，将团队隐性知识外化为可执行资产",
-      "MCP 协议服务、CLI 工具链适配与 IDE Hook 安全/审计干预机制",
-      "跨 IDE Feature Pipeline 编排（design / exec 状态机、SubAgent 分工与质量 Gate）",
-      "Token ROI 成本审计、多模型任务路由与个人 LLM Wiki 知识工程",
-    ],
-    stack: [
-      "OpenSpec",
-      "Skill 体系",
-      "MCP",
-      "Feature Pipeline",
-      "SubAgent",
-      "Cursor / Claude Code / Codex",
-      "LangGraph",
-      "RAG",
-    ],
-    featured: true,
+    id: "cloud",
+    label: "云原生与微服务",
+    question: "一组服务要发到多个集群，怎么灰度，怎么回滚？",
+    experience:
+      "我主导过控制中心的云原生改造，也带队做过多集群交付平台。我们按租户灰度，把一组服务放在一起发布或回滚，典型发布时间从 90 分钟缩短到 10 分钟。",
+    reading: "读 Kubernetes 跨集群通信实践",
+    href: "https://zhuanlan.zhihu.com/p/1926359231948394675",
   },
   {
-    id: "backend-cloud-native",
-    index: "02",
-    period: "9 年主线深耕",
-    title: "高可靠后端与云原生架构",
-    summary:
-      "以「合适 > 简单 > 演化」和认知负载为架构尺子，覆盖从单体边界治理、DDD 分层到多集群交付、长周期工作流编排与大规模可观测性。",
-    practices: [
-      "Go 高并发后端服务、DDD 四层与 Port-Adapter 六边形架构落地",
-      "基于 Temporal 的 Durable Execution 长事务与细粒度故障恢复编排",
-      "Kubernetes 源码级理解（Informer / Kubelet / APIServer）与多集群镜像/配置交付",
-      "服务网格、网关治理（Istio / APISIX）与事件驱动架构设计",
-      "高吞吐指标与事件归档（Prometheus / ClickHouse / OpenTelemetry / Jaeger）",
-    ],
-    stack: [
-      "Go",
-      "TypeScript",
-      "Python",
-      "DDD / Port-Adapter",
-      "Temporal",
-      "Kubernetes",
-      "Istio / APISIX",
-      "ClickHouse / Prometheus",
-    ],
+    id: "architecture",
+    label: "架构重构",
+    question: "接手一个老系统，先改哪一块？",
+    experience:
+      "重构网页篡改检测时，我先顺着爬虫和检测模块读代码，弄清每条告警是怎么来的。后来改变更管控平台，我把部署结果细化到单个实例，这样重试时就能跳过已经成功的实例。",
+    reading: "读我对架构与代码边界的复盘",
+    href: "https://zhuanlan.zhihu.com/p/1994358048869851415",
   },
   {
-    id: "testing-delivery",
-    index: "03",
-    period: "工程确定性底座",
-    title: "测试基础设施与性能治理",
-    summary:
-      "测试是设计活动而非事后补丁。在 AI 时代，没有分层测试和自动化回归，AI 只会以十倍速度放大技术债。",
-    practices: [
-      "任务分解与 TDD 红绿重构，用可测试架构约束代码边界",
-      "测试分层落地（单元 / 皮下测试 / API 黑盒集成 / Playwright 系统 E2E）",
-      "基于业务契约的断言设计与 Bad Path 四维覆盖（边界 / 冲突 / 依赖 / 权限）",
-      "Go AST / SSA 静态分析、运行时插桩与 MR 变更影响面识别",
-      "pprof 性能剖析、锁竞争与存储压缩优化、CI/CD 质量门禁",
-    ],
-    stack: [
-      "TDD",
-      "Playwright E2E",
-      "皮下测试",
-      "AST / SSA",
-      "pprof",
-      "GitHub Actions / GitLab CI",
-      "Docker / Helm",
-    ],
+    id: "performance",
+    label: "性能与排障",
+    question: "一次游戏更新要等三小时，时间花在哪？",
+    experience:
+      "我负责过云游戏主机的内容分发。不同游戏要分发到各地的边缘节点，还要给已经部署的版本做升级。重做分发流程后，一次更新从 3 小时缩短到了 15–30 分钟。",
+    reading: "看另一次优化：GoAnalysis 存储从 1.6GB 到 11MB",
+    href: "https://zhuanlan.zhihu.com/p/1891964432705356784",
   },
-];
+  {
+    id: "ai",
+    label: "AI 辅助开发",
+    question: "一个人怎么把团队用的平台从需求做到上线？",
+    experience:
+      "做企业 AI 工具平台首版时，我自己定需求、设计架构，用 AI 辅助写前后端、做测试，再部署到 Kubernetes。我把这套做法写成了 16 讲专栏，配了可以跟着做的项目。",
+    reading: "看《AI 辅助编码工程化》16 讲目录",
+    href: "/course",
+  },
+] as const;
 
-export const EVOLUTION_TIMELINE: EvolutionStep[] = [
-  {
-    period: "2018 – 2024",
-    title: "Go 后端与云原生基座",
-    detail: "深耕分布式系统、Kubernetes 源码剖析、多集群交付与大规模性能排障。",
-  },
-  {
-    period: "2025 上半年",
-    title: "静态分析与 AI 工具破局",
-    detail: "开源 GoAnalysis 并引入 MR 影响面分析；切入 MCP Server、Agent 原理与 LangGraph 实战。",
-  },
-  {
-    period: "2025 下半年 – 2026 初",
-    title: "规范驱动与团队协作工具",
-    detail: "落地 OpenSpec、Skill 体系与 DDD+AI 重构实践；开源 CoCursor、cursor-agent 与 ai-pipeline。",
-  },
-  {
-    period: "2026 年中 – 至今",
-    title: "工程方法论体系化与专栏输出",
-    detail: "完成 16 讲《AI 辅助编码工程化》专栏与全栈脚手架，沉淀跨 IDE 流水线、系统 E2E 与 LLM Wiki。",
-  },
-];
+/**
+ * 首页精选文章标题列表（直接引用 writing.ts 中的 5 篇最具锋芒代表作）
+ */
+export const FEATURED_POST_TITLES = [
+  "为什么要读 AI 写的代码？我不读",
+  "AI 辅助编码半年实战复盘：从 1 万次对话中学到了什么",
+  "从「盯着 AI 写」到「启动流水线去忙别的」",
+  "给技术知识建一座有灵魂的 Wiki",
+  "从 1.6GB 到 11MB：GoAnalysis 存储优化分析实战",
+] as const;

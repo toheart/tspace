@@ -8,9 +8,7 @@ const FALLBACK_STARS: RepoStats = {
   "toheart/cocursor": 18,
   "toheart/go-react-openspec-starter": 0,
   "toheart/team-task-demo": 0,
-  "toheart/ai-pipeline": 0,
   "toheart/cursor-agent": 0,
-  "toheart/claude-code-companion": 0,
 };
 
 /**

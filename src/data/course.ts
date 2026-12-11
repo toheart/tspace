@@ -17,11 +17,11 @@ export interface CourseStage {
 export const COURSE_DATA = {
   badge: "体系化实战专栏 · 16 讲完整稿件",
   title: "《AI 辅助编码工程化》",
-  promise: "帮助开发者从零搭建一套可复用、可验证、可演进的 AI 辅助编码工作流。",
+  promise: "用 Go 和 React 做一个团队任务应用，走一遍 AI 辅助开发与验收。",
   audience:
     "适合已经在使用 Cursor、Codex、Claude Code 等工具，但缺少项目级规则、Skill 沉淀、分层测试与流水线约束的工程师。",
   outcome:
-    "学完可在真实项目中完整落地 AGENTS.md / CLAUDE.md、环境事实索引、Rule / Skill 分层、OpenSpec、测试边界与跨 Agent Feature Pipeline。",
+    "给项目写一份 Agent 能接手的说明，把需求拆成可交付的任务，再为状态流转写下能重复运行的测试。",
   repos: [
     {
       name: "go-react-openspec-starter",

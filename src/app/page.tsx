@@ -1,13 +1,12 @@
+import { TRACKED_REPOS } from "@/data/projects";
 import { fetchGitHubStars } from "@/lib/github";
-import ClientPage from "@/components/ClientPage";
+import SiteShell from "@/components/SiteShell";
 
-// ISR: 每小时重新生成页面
+// ISR: 每小时刷新一次开源项目 Star 数
 export const revalidate = 3600;
 
-const REPOS = ["toheart/goanalysis", "toheart/cocursor"];
-
 export default async function Home() {
-  const stars = await fetchGitHubStars(REPOS);
+  const stars = await fetchGitHubStars(TRACKED_REPOS);
 
-  return <ClientPage stars={stars} />;
+  return <SiteShell stars={stars} />;
 }
